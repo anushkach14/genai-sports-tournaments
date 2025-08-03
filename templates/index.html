@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sports Tournaments Calendar</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { padding: 8px; border: 1px solid #ccc; text-align: left; }
+    th { background-color: #f2f2f2; }
+  </style>
+</head>
+<body>
+
+  <h1>Sports Tournaments Calendar</h1>
+  <table id="tournaments-table">
+    <thead>
+      <tr>
+        <th>Sport</th>
+        <th>Name</th>
+        <th>Level</th>
+        <th>Start Date</th>
+        <th>End Date</th>
+        <th>Link</th>
+        <th>Summary</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    $(document).ready(function () {
+      $.get("/tournaments", function (data) {
+        if (data.length === 0) {
+          $("#tournaments-table tbody").append("<tr><td colspan='7'>No tournaments found</td></tr>");
+        } else {
+          data.forEach(function (t) {
+            $("#tournaments-table tbody").append(`
+              <tr>
+                <td>${t.sport}</td>
+                <td>${t.tournament_name}</td>
+                <td>${t.level}</td>
+                <td>${t.start_date}</td>
+                <td>${t.end_date}</td>
+                <td><a href="${t.url}" target="_blank">Link</a></td>
+                <td>${t.summary}</td>
+              </tr>
+            `);
+          });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

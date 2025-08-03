@@ -1,0 +1,16 @@
+# Ignore virtual environments
+venv/
+
+# Ignore Python cache files
+__pycache__/
+*.pyc
+
+# Ignore database backups or temp files
+*.sqlite3
+*.db-journal
+
+# Ignore logs or temp output
+*.log
+
+# Ignore VS Code workspace settings (optional)
+.vscode/
